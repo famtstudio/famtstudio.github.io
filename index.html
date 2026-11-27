@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freidymar Medina · Editora de video y Community Manager</title>
+<meta name="description" content="Freidymar Medina (Frei · famt.studio). Edición de Reels, TikToks y VSL con ritmo y estética, y gestión de comunidad.">
+<meta property="og:title" content="Freidymar Medina · Editora de video">
+<meta property="og:description" content="Hago que tus videos dejen de ser aburridos. Reels, TikToks, VSL y Community Management.">
+<meta property="og:image" content="img/frei-saluda.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23F8B3CF'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' fill='%236F002B'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Kaushan+Script&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PALETA DE FREI (sacada de su TikTok @famt.studio)
+   Para cambiar un color, cámbialo solo aquí.
+   ============================================================ */
+:root{
+  --rosa:#F8B3CF;        /* rosa chicle, fondo principal */
+  --rosa-claro:#FCD9E6;  /* rosa suave para tarjetas */
+  --rosa-linea:#F4A3C2;  /* líneas de la cuadrícula */
+  --vino:#6F002B;        /* títulos */
+  --vino-oscuro:#4E001E;
+  --lila:#FDD7FF;        /* estrellas */
+  --papel:#F8F5F0;       /* papel de cuaderno */
+  --pizarra:#2D3331;     /* fondo oscuro */
+  --blanco:#FFFFFF;
+  --texto:#3B0A1C;
+
+  --f-titulo:"Poppins",system-ui,sans-serif;
+  --f-firma:"Kaushan Script",cursive;
+  --f-serif:"Abril Fatface",Georgia,serif;
+
+  --ancho:1180px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--f-titulo);
+  color:var(--texto);
+  background:var(--rosa);
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,video,iframe{display:block;max-width:100%}
+a{color:inherit}
+.envoltura{width:min(var(--ancho),100% - 32px);margin-inline:auto}
+
+/* Textura de papel arrugado (sin imágenes) */
+.papel-arrugado{position:relative;isolation:isolate}
+.papel-arrugado::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+/* Cuadrícula rosa (como sus reels) */
+.cuadricula{
+  background-color:#fff;
+  background-image:
+    linear-gradient(var(--rosa-linea) 1px,transparent 1px),
+    linear-gradient(90deg,var(--rosa-linea) 1px,transparent 1px);
+  background-size:38px 38px;
+}
+
+/* ---------- Barra superior ---------- */
+.barra{
+  position:sticky;top:0;z-index:50;
+  background:rgba(248,179,207,.86);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.barra .envoltura{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.marca{font-family:var(--f-firma);color:var(--vino);font-size:1.55rem;text-decoration:none;line-height:1}
+.menu{display:flex;gap:26px;list-style:none;font-weight:600;font-size:.95rem}
+.menu a{text-decoration:none;color:var(--vino)}
+.menu a:hover{color:var(--vino-oscuro)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--f-titulo);font-weight:700;font-size:1rem;
+  padding:14px 26px;border-radius:999px;text-decoration:none;border:2.5px solid var(--vino);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),background .25s,color .25s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-vino{background:var(--vino);color:var(--rosa-claro)}
+.btn-vino:hover{background:var(--vino-oscuro)}
+.btn-borde{background:transparent;color:var(--vino)}
+.btn-borde:hover{background:var(--vino);color:var(--rosa-claro)}
+.btn-chico{padding:9px 18px;font-size:.9rem}
+
+/* ---------- Portada ---------- */
+.portada{position:relative;padding:56px 0 120px;overflow:hidden}
+.portada .envoltura{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:20px;position:relative}
+.saludo{font-family:var(--f-serif);color:var(--blanco);font-size:clamp(1.6rem,3.2vw,2.4rem);
+  -webkit-text-stroke:1.5px var(--vino);paint-order:stroke fill;letter-spacing:.5px}
+.nombre{
+  font-weight:900;color:var(--vino);text-transform:uppercase;
+  font-size:clamp(3rem,8.4vw,7.4rem);line-height:.9;letter-spacing:-.02em;margin:10px 0 6px;
+}
+.firma-rol{display:flex;align-items:center;gap:14px;margin:6px 0 22px}
+.firma-rol span{font-family:var(--f-firma);color:var(--vino);font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1}
+.firma-rol svg{width:92px;flex:none}
+.frase{font-size:clamp(1.1rem,1.6vw,1.3rem);font-weight:500;max-width:30ch;color:var(--vino-oscuro)}
+.botones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+.lado-sticker{position:relative;justify-self:end;width:fit-content;max-width:100%}
+.nota-pegada{
+  position:relative;background:var(--papel);padding:22px 22px 0;transform:rotate(3deg);
+  box-shadow:0 18px 40px -18px rgba(78,0,30,.45);
+}
+.nota-pegada img{width:auto;height:auto;max-height:min(500px,62vh);margin-inline:auto;filter:drop-shadow(0 6px 10px rgba(78,0,30,.18))}
+.cinta{
+  position:absolute;width:118px;height:34px;background:rgba(253,215,255,.78);
+  top:-16px;left:50%;transform:translateX(-50%) rotate(-4deg);
+  box-shadow:0 2px 4px rgba(0,0,0,.06);
+}
+.cinta::before,.cinta::after{content:"";position:absolute;top:0;bottom:0;width:8px;background:inherit;
+  clip-path:polygon(0 0,100% 10%,40% 25%,100% 45%,30% 62%,100% 80%,0 100%)}
+.cinta::before{left:-7px;transform:scaleX(-1)}
+.cinta::after{right:-7px}
+
+.estrellas{position:absolute;pointer-events:none}
+.estrellas svg{position:absolute;fill:var(--lila);stroke:var(--lila);stroke-width:6;stroke-linejoin:round}
+.garabato{position:absolute;pointer-events:none;stroke:#E9A0BD;fill:none;stroke-width:22;stroke-linecap:round;opacity:.8}
+
+/* Borde de papel rasgado entre secciones (lo dibuja el script) */
+.rasgado{position:absolute;left:0;right:0;height:42px;pointer-events:none}
+.rasgado svg{width:100%;height:100%;display:block}
+
+/* ---------- Cinta de servicios ---------- */
+.cinta-servicios{background:var(--vino);color:var(--rosa-claro);overflow:hidden;transform:rotate(-1.6deg);margin:-34px -10px 0;position:relative;z-index:5;
+  box-shadow:0 10px 30px -12px rgba(78,0,30,.5)}
+.cinta-servicios .pista{display:flex;width:max-content;animation:desliza 38s linear infinite}
+.cinta-servicios span{font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;padding:16px 0;white-space:nowrap;display:flex;align-items:center}
+.cinta-servicios span::after{content:"";width:16px;height:16px;margin:0 26px;flex:none;
+  background:var(--lila);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes desliza{to{transform:translateX(-50%)}}
+
+/* ---------- Quién soy ---------- */
+.quien{background:var(--pizarra);color:var(--papel);position:relative;padding:130px 0 140px;overflow:hidden}
+.quien .envoltura{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.titulo-rosa{font-weight:800;color:var(--rosa);font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.98;letter-spacing:-.02em}
+.titulo-vino{font-weight:900;color:var(--vino);font-size:clamp(2.3rem,5vw,4rem);line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+.quien p.grande{font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:400;line-height:1.6;margin-top:24px;max-width:36ch}
+.quien .firma{font-family:var(--f-firma);color:var(--blanco);font-size:2rem;display:inline-block;margin-top:28px;position:relative;padding:6px 22px}
+.quien .firma svg{position:absolute;inset:-8px -12px;width:calc(100% + 24px);height:calc(100% + 16px);overflow:visible}
+
+.tira{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:var(--blanco);padding:14px;transform:rotate(-2deg);box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.tira figure{aspect-ratio:9/16;overflow:hidden;background:#ddd}
+.tira img{width:100%;height:100%;object-fit:cover}
+.rubros{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rubros span{background:rgba(248,179,207,.14);border:1.5px solid rgba(248,179,207,.5);color:var(--rosa);padding:7px 16px;border-radius:999px;font-weight:600;font-size:.92rem}
+
+/* ---------- Trabajo ---------- */
+.trabajo{position:relative;padding:120px 0 130px}
+.encabezado{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.encabezado .apunte{font-family:var(--f-firma);color:var(--vino);font-size:1.7rem;transform:rotate(-3deg);display:inline-block}
+.filtros{display:flex;flex-wrap:wrap;gap:10px}
+.filtro{font-family:var(--f-titulo);font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;cursor:pointer;
+  background:var(--blanco);color:var(--vino);border:2px solid var(--vino);transition:background .25s,color .25s}
+.filtro[aria-pressed="true"],.filtro:hover{background:var(--vino);color:var(--rosa-claro)}
+.filtro small{font-weight:500;opacity:.7;margin-left:4px}
+
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px}
+.pieza{position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.pieza:nth-child(4n+1){transform:rotate(-1.6deg)}
+.pieza:nth-child(4n+2){transform:rotate(1.2deg)}
+.pieza:nth-child(4n+3){transform:rotate(-.6deg)}
+.pieza:nth-child(4n){transform:rotate(1.8deg)}
+.pieza:hover{transform:rotate(0) translateY(-6px);z-index:2}
+.pieza.horizontal{grid-column:span 2}
+.pieza.oculta{display:none}
+.marco{background:var(--blanco);padding:10px 10px 0;box-shadow:0 18px 34px -20px rgba(78,0,30,.55)}
+.pantalla{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden;cursor:pointer}
+.horizontal .pantalla{aspect-ratio:16/9}
+.pantalla img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pieza:hover .pantalla img{transform:scale(1.04)}
+.pantalla iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(78,0,30,.55));border:0;cursor:pointer;width:100%}
+.play i{width:62px;height:62px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .3s}
+.play i::before{content:"";margin-left:5px;border-left:18px solid var(--vino);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.pieza:hover .play i{transform:scale(1.08)}
+.pie{padding:12px 4px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pie b{font-weight:700;color:var(--vino);font-size:.98rem;line-height:1.25}
+.pie em{font-style:normal;font-size:.78rem;font-weight:600;color:#B2577D;white-space:nowrap}
+.pieza .cinta{width:84px;height:26px;top:-12px}
+
+/* ---------- Mi propia marca ---------- */
+.propia{background:var(--rosa-claro);position:relative;padding:120px 0}
+.propia .envoltura{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.telefonos{display:flex;gap:22px;justify-content:center}
+.telefono{width:min(220px,42vw);background:#1b1b1b;border-radius:34px;padding:9px;box-shadow:0 30px 60px -24px rgba(78,0,30,.55)}
+.telefono:first-child{transform:rotate(-4deg) translateY(16px)}
+.telefono:last-child{transform:rotate(3deg)}
+.telefono video{border-radius:26px;aspect-ratio:9/16;object-fit:cover;width:100%;background:#000}
+.propia p{font-size:1.15rem;margin-top:20px;max-width:38ch}
+
+/* ---------- Cómo lo hago (hoja de cuaderno) ---------- */
+.como{position:relative;padding:130px 0}
+.hoja{
+  position:relative;background:var(--papel);max-width:980px;margin-inline:auto;padding:64px clamp(24px,6vw,80px) 70px;
+  transform:rotate(-1.2deg);box-shadow:0 30px 60px -28px rgba(78,0,30,.5);
+  background-image:repeating-linear-gradient(transparent 0 46px,#B9C3CC 46px 47.5px);
+  background-position:0 30px;
+}
+.hoja::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:24px;background:var(--papel);
+  clip-path:polygon(0 0,100% 0,100% 40%,96% 70%,92% 35%,88% 80%,83% 45%,79% 90%,74% 40%,70% 75%,65% 30%,60% 85%,55% 45%,50% 70%,46% 35%,41% 90%,36% 50%,31% 75%,27% 35%,22% 85%,17% 45%,12% 80%,8% 40%,4% 70%,0 45%)}
+.hoja .titulo-vino{margin-bottom:22px}
+.hoja-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.hoja p{font-size:1.25rem;line-height:47.5px;color:var(--vino-oscuro)}
+.puntos{list-style:none;margin-top:6px}
+.puntos li{display:flex;align-items:center;gap:14px;font-size:1.25rem;line-height:47.5px;color:var(--vino-oscuro);font-weight:500}
+.puntos svg{width:30px;height:30px;flex:none}
+.hoja .lema{font-weight:900;text-transform:uppercase;color:var(--vino);font-size:clamp(2rem,4.4vw,3.3rem);line-height:1;transform:rotate(-3deg);margin-top:40px}
+
+/* ---------- Servicios ---------- */
+.servicios{position:relative;padding:40px 0 130px}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.tarjeta{background:var(--blanco);padding:34px 30px 32px;position:relative;box-shadow:0 20px 40px -26px rgba(78,0,30,.6)}
+.tarjeta:nth-child(1){transform:rotate(-1deg)}
+.tarjeta:nth-child(2){transform:rotate(.8deg) translateY(14px)}
+.tarjeta:nth-child(3){transform:rotate(-.4deg)}
+.tarjeta .num{font-family:var(--f-serif);font-size:3.4rem;color:var(--rosa);-webkit-text-stroke:1.5px var(--vino);paint-order:stroke fill;line-height:1}
+.tarjeta h3{font-weight:800;color:var(--vino);font-size:1.35rem;margin:14px 0 10px;line-height:1.2}
+.tarjeta p{font-size:1rem;color:#5c2a3d}
+.chinche{position:absolute;top:-14px;right:28px;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFD3E5,#EC7FAA 55%,#B84A78);box-shadow:0 4px 6px rgba(78,0,30,.35)}
+
+/* ---------- Contacto ---------- */
+.contacto{background:var(--vino);color:var(--rosa-claro);position:relative;padding:140px 0 90px;overflow:hidden}
+.contacto .envoltura{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.contacto h2{font-weight:900;text-transform:uppercase;font-size:clamp(2.8rem,7vw,5.6rem);line-height:.92;color:var(--rosa);letter-spacing:-.02em}
+.contacto p{font-size:1.2rem;margin-top:22px;max-width:34ch}
+.hablemos{font-family:var(--f-firma);font-size:clamp(2.4rem,5vw,3.6rem);color:var(--blanco);display:flex;align-items:center;gap:14px;margin-top:26px}
+.hablemos svg{width:110px;flex:none}
+.redes{display:grid;gap:14px}
+.red{display:flex;align-items:center;gap:16px;background:var(--rosa-claro);color:var(--vino);text-decoration:none;padding:16px 22px;font-weight:700;font-size:1.05rem;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),background .25s}
+.red:nth-child(odd){transform:rotate(-.8deg)}
+.red:nth-child(even){transform:rotate(.6deg)}
+.red:hover{transform:rotate(0) translateX(6px);background:var(--blanco)}
+.red svg{width:26px;height:26px;flex:none}
+.red small{display:block;font-weight:500;font-size:.85rem;opacity:.75}
+.cierre{margin-top:90px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-top:1.5px dashed rgba(252,217,230,.35);padding-top:26px;font-size:.92rem}
+.cierre .marca{color:var(--rosa);font-size:1.8rem}
+
+/* Aparición suave al hacer scroll (sin rebotes) */
+.aparece{opacity:0;translate:0 26px;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1)}
+.aparece.visible{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  .aparece{opacity:1;translate:none;transition:none}
+  .cinta-servicios .pista{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Celular ---------- */
+@media (max-width:980px){
+  .rejilla{grid-template-columns:repeat(3,1fr)}
+  .tarjetas{grid-template-columns:1fr}
+  .tarjeta:nth-child(2){transform:rotate(.8deg)}
+}
+@media (max-width:760px){
+  .menu{display:none}
+  .portada{padding:30px 0 100px}
+  .portada .envoltura{grid-template-columns:1fr}
+  .portada .estrellas{display:none}
+  .lado-sticker{justify-self:center;margin-top:30px}
+  .nota-pegada img{max-height:360px}
+  .quien,.trabajo,.propia,.como,.contacto{padding-top:100px;padding-bottom:100px}
+  .quien .envoltura,.propia .envoltura,.contacto .envoltura{grid-template-columns:1fr;gap:44px}
+  .hoja-grid{grid-template-columns:1fr;gap:0}
+  .rejilla{grid-template-columns:repeat(2,1fr);gap:26px 16px}
+  .pieza.horizontal{grid-column:span 2}
+  .encabezado{margin-bottom:24px}
+  .filtros{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .filtro{flex:none}
+  .play i{width:48px;height:48px}
+  .pie em{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- =============== BARRA =============== -->
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#inicio">Frei</a>
+    <ul class="menu">
+      <li><a href="#quien">Sobre mí</a></li>
+      <li><a href="#trabajo">Mi trabajo</a></li>
+      <li><a href="#como">Cómo lo hago</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+    </ul>
+    <a class="btn btn-vino btn-chico" href="#contacto">¡Hablemos!</a>
+  </div>
+</header>
+
+<!-- =============== PORTADA =============== -->
+<section class="portada papel-arrugado" id="inicio">
+  <svg class="garabato" style="top:-40px;right:6%;width:300px" viewBox="0 0 300 260" aria-hidden="true"><path d="M20 30c60-10 90 40 70 90s-60 60-40 100 120 20 150-30 10-120 60-130 30 40 20 60"/></svg>
+  <div class="estrellas" style="top:120px;left:52%" aria-hidden="true">
+    <svg viewBox="0 0 100 100" style="width:54px;top:0;left:0"><path d="M50 6l12 30 32 3-24 21 8 32-28-17-28 17 8-32L6 39l32-3z"/></svg>
+    <svg viewBox="0 0 100 100" style="width:30px;top:48px;left:52px"><path d="M50 6l12 30 32 3-24 21 8 32-28-17-28 17 8-32L6 39l32-3z"/></svg>
+  </div>
+
+  <div class="envoltura">
+    <div class="aparece">
+      <p class="saludo">¡Hola! soy Frei</p>
+      <h1 class="nombre">Freidymar<br>Medina</h1>
+      <div class="firma-rol">
+        <span>Video Editor &amp; CM</span>
+        <svg viewBox="0 0 120 60" fill="none" stroke="#6F002B" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" aria-hidden="true"><path d="M4 40c30 18 70 14 104-24"/><path d="M96 12l14 2-4 14" stroke-dasharray="0"/></svg>
+      </div>
+      <p class="frase">Hago que tus videos dejen de ser aburridos.</p>
+      <div class="botones">
+        <a class="btn btn-vino" href="#trabajo">Ver mi trabajo</a>
+        <a class="btn btn-borde" href="#contacto">Escríbeme</a>
+      </div>
+    </div>
+
+    <div class="lado-sticker aparece">
+      <div class="nota-pegada cuadricula">
+        <span class="cinta" aria-hidden="true"></span>
+        <img src="img/frei-saluda.webp" alt="Ilustración de Frei saludando, con gafas y chaqueta rosa" width="336" height="720">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== CINTA DE SERVICIOS =============== -->
+<div class="cinta-servicios" aria-hidden="true">
+  <div class="pista">
+    <span>Reels</span><span>TikToks</span><span>VSL de ventas</span><span>Shorts</span><span>Subtítulos dinámicos</span><span>Community Manager</span><span>Trends de sonido</span>
+    <span>Reels</span><span>TikToks</span><span>VSL de ventas</span><span>Shorts</span><span>Subtítulos dinámicos</span><span>Community Manager</span><span>Trends de sonido</span>
+  </div>
+</div>
+
+<!-- =============== QUIÉN SOY =============== -->
+<section class="quien" id="quien">
+  <div class="rasgado" style="top:-1px" data-rasgado="arriba" data-color="#F8B3CF"></div>
+  <div class="envoltura">
+    <div class="aparece">
+      <h2 class="titulo-rosa">¿Quién soy<br>y qué hago?</h2>
+      <p class="grande">Mi pasión es transformar tus ideas en videos (Reels/TikToks) con ritmo y estética, mientras gestiono tu comunidad para crear conexiones reales.</p>
+      <div class="rubros">
+        <span>Salud y doctores</span><span>Pilates y fitness</span><span>Estética</span><span>Marca personal</span><span>Ventas y VSL</span>
+      </div>
+      <span class="firma">mi trabajo
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M30 8C100-2 196 10 194 36s-110 34-170 26S2 30 20 16 90 4 150 10"/></svg>
+      </span>
+    </div>
+    <div class="aparece">
+      <div class="tira">
+        <figure><img loading="lazy" src="https://i.ytimg.com/vi/nbd1cRQQst8/hqdefault.jpg" alt="Reel de Pilates"></figure>
+        <figure><img loading="lazy" src="https://i.ytimg.com/vi/hrLJg0G_V1A/hqdefault.jpg" alt="Reel ranking de hábitos dentales"></figure>
+        <figure><img loading="lazy" src="https://i.ytimg.com/vi/Z1aLyBVak5A/hqdefault.jpg" alt="Reel Dr. Esteban"></figure>
+      </div>
+    </div>
+  </div>
+  <div class="rasgado" style="bottom:-1px" data-rasgado="abajo" data-color="#FFFFFF"></div>
+</section>
+
+<!-- =============== MI TRABAJO =============== -->
+<section class="trabajo cuadricula" id="trabajo">
+  <div class="envoltura">
+    <div class="encabezado aparece">
+      <div>
+        <span class="apunte">dale play</span>
+        <h2 class="titulo-vino">Mi trabajo</h2>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por categoría" id="filtros"></div>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+  </div>
+</section>
+
+<!-- =============== MI PROPIA MARCA =============== -->
+<section class="propia papel-arrugado" id="propia">
+  <div class="rasgado" style="top:-1px" data-rasgado="arriba" data-color="#FFFFFF"></div>
+  <div class="envoltura">
+    <div class="telefonos aparece">
+      <div class="telefono"><video src="video/reel-amas-grabar.mp4" poster="img/poster-amas-grabar.jpg" muted loop playsinline preload="none" data-auto></video></div>
+      <div class="telefono"><video src="video/reel-error-numero-1.mp4" poster="img/poster-error-numero-1.jpg" muted loop playsinline preload="none" data-auto></video></div>
+    </div>
+    <div class="aparece">
+      <h2 class="titulo-vino">Así edito<br>mi propia marca</h2>
+      <p>Estos los hice para @famt.studio: papel, recortes, ritmo y un poco de humor. Si quieres algo con esta energía para tu marca, te lo armo.</p>
+      <div class="botones"><a class="btn btn-vino" href="https://www.tiktok.com/@famt.studio" target="_blank" rel="noopener">Ver mi TikTok</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== CÓMO LO HAGO =============== -->
+<section class="como" id="como">
+  <div class="envoltura">
+    <div class="hoja aparece">
+      <h2 class="titulo-vino">¿Cómo lo hago?</h2>
+      <div class="hoja-grid">
+        <div>
+          <p>Mi enfoque combina una edición dinámica que atrapa, tendencias actuales y una estrategia de comunidad.</p>
+          <ul class="puntos">
+            <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 30 32 3-24 21 8 32-28-17-28 17 8-32L6 39l32-3z" fill="#FDD7FF" stroke="#E57AA6" stroke-width="7" stroke-linejoin="round"/></svg>Flujo visual</li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 30 32 3-24 21 8 32-28-17-28 17 8-32L6 39l32-3z" fill="#FDD7FF" stroke="#E57AA6" stroke-width="7" stroke-linejoin="round"/></svg>Edición dinámica</li>
+            <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 30 32 3-24 21 8 32-28-17-28 17 8-32L6 39l32-3z" fill="#FDD7FF" stroke="#E57AA6" stroke-width="7" stroke-linejoin="round"/></svg>Trends de sonido</li>
+          </ul>
+        </div>
+        <p class="lema">Estética +<br>ritmo para<br>reels</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== SERVICIOS =============== -->
+<section class="servicios" id="servicios">
+  <div class="envoltura">
+    <h2 class="titulo-vino aparece">Cómo te ayudo</h2>
+    <div class="tarjetas">
+      <article class="tarjeta aparece">
+        <span class="chinche" aria-hidden="true"></span>
+        <div class="num">01</div>
+        <h3>Edición de Reels y TikToks</h3>
+        <p>Cortes con ritmo, subtítulos, sonidos en tendencia y gráficos que acompañan lo que dices. Tú grabas, yo hago el resto.</p>
+      </article>
+      <article class="tarjeta aparece">
+        <span class="chinche" aria-hidden="true"></span>
+        <div class="num">02</div>
+        <h3>VSL y videos de venta</h3>
+        <p>Videos más largos pensados para vender: estructura clara, apoyo visual en cada idea y un cierre que invita a actuar.</p>
+      </article>
+      <article class="tarjeta aparece">
+        <span class="chinche" aria-hidden="true"></span>
+        <div class="num">03</div>
+        <h3>Community Manager</h3>
+        <p>Gestiono tu comunidad para que tus seguidores se queden, comenten y se conviertan en clientes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============== CONTACTO =============== -->
+<section class="contacto" id="contacto">
+  <div class="rasgado" style="top:-1px" data-rasgado="arriba" data-color="#F8B3CF"></div>
+  <div class="envoltura">
+    <div class="aparece">
+      <h2>Más que<br>edición</h2>
+      <p>Hagamos que tu contenido sea imparable. Edición creativa y comunidad unidas para que tu marca destaque.</p>
+      <div class="hablemos">
+        <svg viewBox="0 0 120 60" fill="none" stroke="#FCD9E6" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" aria-hidden="true"><path d="M4 50c20-40 60-46 100-22"/><path d="M96 16l12 13-16 6" stroke-dasharray="0"/></svg>
+        ¡Hablemos!
+      </div>
+    </div>
+    <div class="redes aparece">
+      <a class="red" href="https://instagram.com/freidx" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <span>Instagram<small>@freidx</small></span>
+      </a>
+      <a class="red" href="https://instagram.com/famt.studio" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <span>Instagram del estudio<small>@famt.studio</small></span>
+      </a>
+      <a class="red" href="https://www.tiktok.com/@famt.studio" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 4v3.2c-1.5 0-2.9-.4-4-1.2v6.2A5.8 5.8 0 1 1 10.8 9.4v3.3a2.6 2.6 0 1 0 2.6 2.6V3h3.2z"/></svg>
+        <span>TikTok<small>@famt.studio</small></span>
+      </a>
+      <a class="red" href="https://www.linkedin.com/in/freidymar-medina-2400a1399" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.4 4.5 5.6V21h-3v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6H9z"/></svg>
+        <span>LinkedIn<small>Freidymar Medina</small></span>
+      </a>
+      <!-- CAMBIA AQUÍ: si quieres poner tu correo, quita los guiones de abajo y escribe tu correo en los dos lugares
+      <a class="red" href="mailto:TU-CORREO@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>Correo<small>TU-CORREO@gmail.com</small></span>
+      </a>
+      -->
+    </div>
+  </div>
+  <div class="envoltura" style="display:block">
+    <div class="cierre">
+      <span class="marca">@famt.studio</span>
+      <span>© <span id="anio">2026</span> Freidymar Medina · Editora de video y Community Manager</span>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   MIS VIDEOS (de YouTube)
+   Para agregar uno: copia una línea y cambia el id.
+   El id es lo que va después de "shorts/" o "watch?v=" en el enlace de YouTube.
+   horizontal: true  -> solo para videos anchos (16:9), como los VSL.
+   ============================================================ */
+const VIDEOS = [
+  { id:"LZjHbeMHJWo", titulo:"VSL",                       cat:"VSL y ventas",   horizontal:true },
+  { id:"aDgD_v5Baig", titulo:"Habilidades digitales",     cat:"VSL y ventas",   horizontal:true },
+  { id:"vcswpkyLl2U", titulo:"Experto",                   cat:"Redes sociales" },
+  { id:"hrLJg0G_V1A", titulo:"Ranking: 5 hábitos dentales", cat:"Redes sociales" },
+  { id:"EsjYcl0ZaDw", titulo:"Fornelos Wake",             cat:"Redes sociales" },
+  { id:"zTqiht3xsJ8", titulo:"Sheila",                    cat:"Redes sociales" },
+  { id:"Z1aLyBVak5A", titulo:"Dr. Esteban · Operación",   cat:"Doctores" },
+  { id:"rOzoFnP8tUc", titulo:"Dr. Hiroshi · Operación",   cat:"Doctores" },
+  { id:"fet4mvqe-hg", titulo:"Dr. Bolado · Operación",    cat:"Doctores" },
+  { id:"R_pjFFUtlMI", titulo:"Dr. Esteban",               cat:"Doctores" },
+  { id:"TkXFB6aiiGE", titulo:"Dr. Esteban · Operación 2", cat:"Doctores" },
+  { id:"8B5NSNao6yg", titulo:"Estética",                  cat:"Marca personal" },
+  { id:"nbd1cRQQst8", titulo:"Pilates",                   cat:"Marca personal" },
+  { id:"0MvlvzWLC7A", titulo:"Ejercicios",                cat:"Marca personal" },
+  { id:"_vvi4pmvnLA", titulo:"Ejercicios 2",              cat:"Marca personal" },
+  { id:"hBHg9Eawq-M", titulo:"Embarazo",                  cat:"Marca personal" },
+  { id:"H8pdu3Jiwvs", titulo:"Dobles",                    cat:"Marca personal" }
+];
+
+const rejilla = document.getElementById("rejilla");
+const filtros = document.getElementById("filtros");
+const categorias = ["Todos", ...new Set(VIDEOS.map(v => v.cat))];
+
+categorias.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "filtro";
+  b.type = "button";
+  const n = c === "Todos" ? VIDEOS.length : VIDEOS.filter(v => v.cat === c).length;
+  b.innerHTML = `${c}<small>${n}</small>`;
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.addEventListener("click", () => {
+    filtros.querySelectorAll(".filtro").forEach(x => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+    rejilla.querySelectorAll(".pieza").forEach(p => {
+      p.classList.toggle("oculta", c !== "Todos" && p.dataset.cat !== c);
+    });
+  });
+  filtros.appendChild(b);
+});
+
+VIDEOS.forEach(v => {
+  const art = document.createElement("article");
+  art.className = "pieza aparece" + (v.horizontal ? " horizontal" : "");
+  art.dataset.cat = v.cat;
+  art.innerHTML = `
+    <div class="marco">
+      <span class="cinta" aria-hidden="true"></span>
+      <div class="pantalla">
+        <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.titulo}">
+        <button class="play" type="button" aria-label="Reproducir ${v.titulo}"><i></i></button>
+      </div>
+      <div class="pie"><b>${v.titulo}</b><em>${v.cat}</em></div>
+    </div>`;
+  art.querySelector(".play").addEventListener("click", e => {
+    const pantalla = e.currentTarget.parentElement;
+    pantalla.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${v.titulo}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  rejilla.appendChild(art);
+});
+
+/* Bordes de papel rasgado */
+document.querySelectorAll("[data-rasgado]").forEach((el, k) => {
+  const arriba = el.dataset.rasgado === "arriba";
+  let semilla = 11 + k * 7;
+  const azar = () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280;
+  let pts = [];
+  for (let x = 0; x <= 100; x += 1.2 + azar() * 1.8) pts.push(`${x.toFixed(2)},${(6 + azar() * 26).toFixed(1)}`);
+  pts.push("100," + (6 + azar() * 26).toFixed(1));
+  const d = arriba ? `M0,0 L${pts.join(" L")} L100,0 Z` : `M0,42 L${pts.join(" L")} L100,42 Z`;
+  el.innerHTML = `<svg viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${d}" fill="#EDEAE6" transform="translate(0,${arriba ? 4 : -4})"/>
+    <path d="${d}" fill="${el.dataset.color}"/></svg>`;
+});
+
+/* Aparición al hacer scroll + videos propios que se reproducen al verse */
+const io = new IntersectionObserver(ents => {
+  ents.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+  });
+}, { threshold: .12 });
+document.querySelectorAll(".aparece").forEach(el => io.observe(el));
+
+const ioVid = new IntersectionObserver(ents => {
+  ents.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+  });
+}, { threshold: .4 });
+document.querySelectorAll("video[data-auto]").forEach(v => ioVid.observe(v));
+
+document.getElementById("anio").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
